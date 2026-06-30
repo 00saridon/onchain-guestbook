@@ -1,0 +1,49 @@
+{
+  "_format": "hh3-sol-build-info-1",
+  "id": "solc-0_8_28-e71d829f10c634c2ddc1c6fb1ff55fdb6b3541cb",
+  "solcVersion": "0.8.28",
+  "solcLongVersion": "0.8.28+commit.7893614a",
+  "compilerType": "solc",
+  "toolVersions": {
+    "hardhat": "3.9.0"
+  },
+  "userSourceNameMap": {
+    "contracts/Guestbook.sol": "project/contracts/Guestbook.sol"
+  },
+  "input": {
+    "language": "Solidity",
+    "settings": {
+      "evmVersion": "cancun",
+      "optimizer": {
+        "enabled": true,
+        "runs": 200
+      },
+      "outputSelection": {
+        "*": {
+          "": [
+            "ast"
+          ],
+          "*": [
+            "abi",
+            "evm.bytecode.linkReferences",
+            "evm.bytecode.object",
+            "evm.bytecode.opcodes",
+            "evm.bytecode.sourceMap",
+            "evm.deployedBytecode.immutableReferences",
+            "evm.deployedBytecode.linkReferences",
+            "evm.deployedBytecode.object",
+            "evm.deployedBytecode.opcodes",
+            "evm.deployedBytecode.sourceMap",
+            "evm.methodIdentifiers"
+          ]
+        }
+      },
+      "remappings": []
+    },
+    "sources": {
+      "project/contracts/Guestbook.sol": {
+        "content": "// SPDX-License-Identifier: MIT\r\npragma solidity ^0.8.20;\r\n\r\ncontract Guestbook {\r\n    struct Entry { address author; string message; uint256 timestamp; }\r\n    Entry[] private entries;\r\n    event NewEntry(address indexed author, string message, uint256 timestamp);\r\n\r\n    function sign(string calldata message) external {\r\n        require(bytes(message).length > 0 && bytes(message).length <= 280, \"1-280 chars\");\r\n        entries.push(Entry(msg.sender, message, block.timestamp));\r\n        emit NewEntry(msg.sender, message, block.timestamp);\r\n    }\r\n    function getEntries() external view returns (Entry[] memory) { return entries; }\r\n    function total() external view returns (uint256) { return entries.length; }\r\n}"
+      }
+    }
+  }
+}
